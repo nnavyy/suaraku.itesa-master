@@ -23,11 +23,17 @@ model AdminToken {
 }
 
 model Laporan {
-  id        Int      @id @default(autoincrement())
-  judul     String
-  kategori  String
-  status    String
-  tanggal   DateTime
-  deskripsi String
-  gambar    String?
+  id               Int      @id @default(autoincrement())
+  judul            String
+  kategori         String
+  status           String
+  tanggal          DateTime
+  deskripsi        String
+  gambar           String?
+  mataKuliah       String? 
+  hari             String?
+  jam              String?
+  lokasi           String?
+  pihak            String?
+  keluhanSpesifik  String?
 }
