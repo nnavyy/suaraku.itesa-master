@@ -14,14 +14,14 @@ model Mahasiswa {
   password  String
   nama      String
   createdAt DateTime @default(now())
-  @@map ("Mahasiswa")
+  @@map("mahasiswa")
 }
 
 model AdminToken {
   id        Int     @id @default(autoincrement())
   token     String  @unique
   createdAt DateTime @default(now())
-  @@map ("AdminToken")
+  @@map("admintoken")
 }
 
 model Laporan {
@@ -38,6 +38,6 @@ model Laporan {
   lokasi           String?
   pihak            String?
   keluhanSpesifik  String?
-  tanggapan String? // optional
-  @@map ("Laporan")
+  tanggapan        String?
+  @@map("laporan")
 }
