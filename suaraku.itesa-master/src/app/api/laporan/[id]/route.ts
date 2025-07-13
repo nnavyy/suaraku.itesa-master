@@ -18,7 +18,7 @@ export async function GET(
     }
 
     return NextResponse.json({ laporan });
-  } catch (_) {
+  } catch {
     // ignore error to avoid unused-vars eslint error
     return NextResponse.json({ error: "Terjadi kesalahan" }, { status: 500 });
   }
@@ -44,7 +44,7 @@ export async function PUT(
     });
 
     return NextResponse.json({ laporan });
-  } catch (_) {
+  } catch  {
     return NextResponse.json({ error: "Terjadi kesalahan saat update" }, { status: 500 });
   }
 }
