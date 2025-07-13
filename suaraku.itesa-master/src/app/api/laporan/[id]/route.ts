@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 
-type Params = { params: { id: string } };
-
-export async function GET(req: NextRequest, context: Params) {
-  const { id } = context.params;
+// GET /api/laporan/[id]
+export async function GET(
+  req: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  const { id } = params;
 
   try {
     const laporan = await prisma.laporan.findUnique({
@@ -21,8 +23,12 @@ export async function GET(req: NextRequest, context: Params) {
   }
 }
 
-export async function PUT(req: NextRequest, context: Params) {
-  const { id } = context.params;
+// PUT /api/laporan/[id]
+export async function PUT(
+  req: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  const { id } = params;
 
   try {
     const { tanggapan, status } = await req.json();
