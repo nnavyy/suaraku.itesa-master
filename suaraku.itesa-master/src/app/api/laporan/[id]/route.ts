@@ -2,12 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 
 // GET /api/laporan/[id]
-export async function GET(req: NextRequest, context: { params: { id: string } }) {
-  try {
-    const id = parseInt(context.params.id);
+export async function GET(
+  req: NextRequest,
+  context: { params: { id: string } }
+) {
+  const { id } = context.params;
 
+  try {
     const laporan = await prisma.laporan.findUnique({
-      where: { id },
+      where: { id: Number(id) },
     });
 
     if (!laporan) {
@@ -22,14 +25,18 @@ export async function GET(req: NextRequest, context: { params: { id: string } })
 }
 
 // PUT /api/laporan/[id]
-export async function PUT(req: NextRequest, context: { params: { id: string } }) {
+export async function PUT(
+  req: NextRequest,
+  context: { params: { id: string } }
+) {
+  const { id } = context.params;
+
   try {
-    const id = parseInt(context.params.id);
     const body = await req.json();
     const { tanggapan, status } = body;
 
     const laporan = await prisma.laporan.update({
-      where: { id },
+      where: { id: Number(id) },
       data: {
         tanggapan,
         status: status || "selesai",
