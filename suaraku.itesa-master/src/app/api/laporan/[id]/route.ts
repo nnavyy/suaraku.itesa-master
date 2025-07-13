@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 
+
+type tParams = Promise<{ slug: string[] }>;
+
+export default async function Challenge({ params }: { params: tParams }) {
+  const { slug } = await params;
+  const productID = slug[1];
+}
 // GET /api/laporan/[id]
 export async function GET(
   req: NextRequest,
