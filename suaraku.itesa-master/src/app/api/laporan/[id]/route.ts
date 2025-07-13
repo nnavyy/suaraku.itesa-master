@@ -4,37 +4,47 @@ import prisma from "@/lib/prisma";
 // GET /api/laporan/[id]
 export async function GET(
   req: NextRequest,
-  context: { params: Record<string, string> }
+  { params }: { params: { id: string } }
 ) {
-  const id = context.params.id;
+  const id = params.id;
 
-  const laporan = await prisma.laporan.findUnique({
-    where: { id: parseInt(id, 10) },
-  });
+  try {
+    const laporan = await prisma.laporan.findUnique({
+      where: { id: parseInt(id, 10) },
+    });
 
-  if (!laporan) {
-    return NextResponse.json({ error: "Laporan tidak ditemukan" }, { status: 404 });
+    if (!laporan) {
+      return NextResponse.json({ error: "Laporan tidak ditemukan" }, { status: 404 });
+    }
+
+    return NextResponse.json({ laporan });
+  } catch (_) {
+    // ignore error to avoid unused-vars eslint error
+    return NextResponse.json({ error: "Terjadi kesalahan" }, { status: 500 });
   }
-
-  return NextResponse.json({ laporan });
 }
 
 // PUT /api/laporan/[id]
 export async function PUT(
   req: NextRequest,
-  context: { params: Record<string, string> }
+  { params }: { params: { id: string } }
 ) {
-  const id = context.params.id;
-  const body = await req.json();
-  const { tanggapan, status } = body;
+  const id = params.id;
 
-  const laporan = await prisma.laporan.update({
-    where: { id: parseInt(id, 10) },
-    data: {
-      tanggapan,
-      status: status || "selesai",
-    },
-  });
+  try {
+    const body = await req.json();
+    const { tanggapan, status } = body;
 
-  return NextResponse.json({ laporan });
+    const laporan = await prisma.laporan.update({
+      where: { id: parseInt(id, 10) },
+      data: {
+        tanggapan,
+        status: status || "selesai",
+      },
+    });
+
+    return NextResponse.json({ laporan });
+  } catch (_) {
+    return NextResponse.json({ error: "Terjadi kesalahan saat update" }, { status: 500 });
+  }
 }

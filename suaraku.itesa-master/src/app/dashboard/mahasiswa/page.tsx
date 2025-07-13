@@ -2,7 +2,7 @@
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { useState, useEffect } from "react";
-import Image from "next/image"; // ✅ Tambahkan ini
+import Image from "next/image"; 
 
 interface Laporan {
   judul: string;
@@ -239,8 +239,8 @@ export default function DashboardMahasiswa() {
                         <Image
                           src={lapor.gambar}
                           alt="Lampiran Laporan"
-                          width={64}
-                          height={64}
+                          width={160}
+                          height={160}
                           className="rounded object-cover"
                         />
                       )}
