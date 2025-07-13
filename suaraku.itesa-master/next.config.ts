@@ -1,13 +1,11 @@
 import path from 'path';
-import { NextConfig } from 'next';
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   webpack: (config) => {
-    
     config.resolve.alias = {
-
       ...(config.resolve.alias || {}),
-      '@': path.resolve(__dirname, 'src'), // <- ini penting biar @/* bisa jalan
+      '@': path.resolve(__dirname, 'src'),
       '@components': path.resolve(__dirname, 'src/app/components'),
     };
     return config;
