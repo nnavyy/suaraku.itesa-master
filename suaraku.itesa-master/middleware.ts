@@ -1,29 +1,37 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { verifyJwt } from '@/lib/jwt'
 
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl
-  const tokenAdmin = request.cookies.get('tokenAdmin')?.value
-  const tokenMahasiswa = request.cookies.get('tokenMahasiswa')?.value
+  const token = request.cookies.get('token')?.value
+  const url = request.nextUrl.clone()
 
-  // Akses admin tapi belum login sebagai admin
-  if (pathname.startsWith('/dashboard/admin') && !tokenAdmin) {
-    const loginUrl = request.nextUrl.clone()
-    loginUrl.pathname = '/login'
-    return NextResponse.redirect(loginUrl)
+  if (!token) {
+    url.pathname = '/login'
+    return NextResponse.redirect(url)
   }
 
-  // Akses mahasiswa tapi belum login sebagai mahasiswa
-  if (pathname.startsWith('/dashboard/mahasiswa') && !tokenMahasiswa) {
-    const loginUrl = request.nextUrl.clone()
-    loginUrl.pathname = '/login'
-    return NextResponse.redirect(loginUrl)
+  const decoded = verifyJwt(token)
+
+  if (!decoded || typeof decoded !== 'object' || !('role' in decoded)) {
+    url.pathname = '/login'
+    return NextResponse.redirect(url)
   }
 
-  // Lolos
+  const role = decoded.role
+
+  if (url.pathname.startsWith('/dashboard/admin') && role !== 'admin') {
+    url.pathname = '/login'
+    return NextResponse.redirect(url)
+  }
+
+  if (url.pathname.startsWith('/dashboard/mahasiswa') && role !== 'mahasiswa') {
+    url.pathname = '/login'
+    return NextResponse.redirect(url)
+  }
+
   return NextResponse.next()
 }
 
-// Hanya dashboard yang diperiksa (biar /login atau halaman publik tetap bisa diakses)
 export const config = {
   matcher: ['/dashboard/:path*'],
 }
