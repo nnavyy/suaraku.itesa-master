@@ -1,4 +1,5 @@
 'use client';
+
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -18,9 +19,9 @@ export default function AdminDashboard() {
   useEffect(() => {
     const fetchLaporan = async () => {
       try {
-        const res = await fetch('/api/laporan', { cache: "no-store" }); // hindari cache untuk realtime
+        const res = await fetch('/api/laporan', { cache: "no-store" }); // Hindari cache untuk realtime
         const data = await res.json();
-        setLaporanList(data.data || []);
+        setLaporanList(data);
       } catch (error) {
         console.error("Gagal mengambil laporan:", error);
       } finally {
@@ -91,8 +92,8 @@ export default function AdminDashboard() {
                   <div className="flex gap-4 text-xs text-gray-500 mt-1">
                     <span className="text-green-600 capitalize">{lap.kategori.replace('_', ' ')}</span>
                     <span className={
-                      lap.status === 'pending' ? 'text-yellow-500' :
-                      lap.status === 'diproses' ? 'text-orange-500' :
+                      lap.status.toLowerCase() === 'pending' ? 'text-yellow-500' :
+                      lap.status.toLowerCase() === 'diproses' ? 'text-orange-500' :
                       'text-green-500'
                     }>
                       {lap.status}
@@ -100,7 +101,7 @@ export default function AdminDashboard() {
                   </div>
                 </div>
               </div>
-              <p className="text-sm text-gray-400">{lap.tanggal}</p>
+              <p className="text-sm text-gray-400">{new Date(lap.tanggal).toLocaleDateString("id-ID")}</p>
             </div>
           ))}
         </div>

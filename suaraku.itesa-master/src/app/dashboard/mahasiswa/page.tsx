@@ -27,6 +27,20 @@ export default function DashboardMahasiswa() {
 
   const [laporanList, setLaporanList] = useState<Laporan[]>([]);
 
+  useEffect(() => {
+    const fetchLaporan = async () => {
+      try {
+        const res = await fetch("/api/laporan");
+        const data = await res.json();
+        setLaporanList(data);
+      } catch (error) {
+        console.error("Gagal ambil laporan:", error);
+      }
+    };
+
+    fetchLaporan();
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 

@@ -41,3 +41,15 @@ export async function POST(req: Request) {
     )
   }
 }
+
+export async function GET() {
+  try {
+    const laporan = await prisma.laporan.findMany({
+      orderBy: { tanggal: 'desc' },
+    })
+    return NextResponse.json(laporan)
+  } catch (error) {
+    console.error("❌ Gagal mengambil data laporan:", error)
+    return NextResponse.json({ error: "Gagal mengambil data laporan" }, { status: 500 })
+  }
+}

@@ -36,4 +36,5 @@ model Laporan {
   lokasi           String?
   pihak            String?
   keluhanSpesifik  String?
+  tanggapan String? // optional
 }
