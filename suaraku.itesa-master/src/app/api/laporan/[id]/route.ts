@@ -41,3 +41,4 @@ export async function PUT(req: NextRequest, context: any) {
     return NextResponse.json({ error: "Gagal update" }, { status: 500 });
   }
 }
+}
