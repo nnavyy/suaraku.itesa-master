@@ -32,7 +32,7 @@ export default function DashboardMahasiswa() {
       try {
         const res = await fetch("/api/laporan");
         const data = await res.json();
-        setLaporanList(data);
+        setLaporanList(data.laporan);
       } catch (error) {
         console.error("Gagal ambil laporan:", error);
       }
@@ -124,7 +124,7 @@ export default function DashboardMahasiswa() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
           <StatBox title="Total Laporan" value={laporanList.length} color="blue" />
           <StatBox title="Diproses" value={laporanList.filter(l => l.status === "Diproses").length} color="yellow" />
-          <StatBox title="Selesai" value={laporanList.filter(l => l.status === "Selesai").length} color="green" />
+          <StatBox title="Selesai" value={laporanList.filter(l => l.status.toLowerCase() === "selesai").length} color="green" />
         </div>
 
         <div className="mb-6 text-center">
@@ -186,10 +186,24 @@ export default function DashboardMahasiswa() {
           <div className="space-y-4">
             {laporanList.map((lap, i) => (
               <div key={i} className="flex items-start gap-4">
-                <div className={`w-4 h-4 mt-1 rounded-full ${lap.status === "Selesai" ? "bg-green-500" : "bg-blue-500"}`} />
+                <div
+                    className={`w-4 h-4 mt-1 rounded-full ${
+                       lap.status.toLowerCase() === "selesai"
+                    ? "bg-red-500"
+                    : "bg-green-500"
+                  }`}
+                      />
+
                 <div>
-                  <p className="text-sm text-gray-700">Laporan "{lap.judul}" <span className="font-medium">{lap.status === "Selesai" ? "telah diselesaikan" : "dalam proses"}</span></p>
-                  <p className="text-xs text-gray-400">{lap.tanggal}</p>
+<p className="text-sm text-gray-700">
+  Laporan "{lap.judul}"{" "}
+  <span className="font-medium">
+    {lap.status.toLowerCase() === "selesai"
+      ? "telah diselesaikan"
+      : "masih dalam proses"}
+  </span>
+</p>
+
                 </div>
               </div>
             ))}

@@ -10,8 +10,14 @@ interface Laporan {
   status: string;
   tanggal: string;
   deskripsi: string;
-  gambar: string;
+  gambar?: string;
   tanggapan?: string;
+  mataKuliah?: string;
+  hari?: string;
+  jam?: string;
+  lokasi?: string;
+  pihak?: string;
+  keluhanSpesifik?: string;
 }
 
 export default function DetailLaporanPage() {
@@ -26,13 +32,14 @@ export default function DetailLaporanPage() {
     const fetchDetail = async () => {
       try {
         const res = await fetch(`/api/laporan/${id}`);
-        const data = await res.json();
+        const json = await res.json();
         if (res.ok) {
-          setLaporan(data);
-          setStatus(data.status);
-          setTanggapan(data.tanggapan || "");
+          const lap = json.laporan;
+          setLaporan(lap);
+          setStatus(lap.status);
+          setTanggapan(lap.tanggapan || "");
         } else {
-          console.error("❌ Gagal ambil data:", data?.error);
+          console.error("❌ Gagal ambil data:", json?.error);
         }
       } catch (err) {
         console.error("❌ Error ambil data:", err);
@@ -49,13 +56,8 @@ export default function DetailLaporanPage() {
 
       const res = await fetch(`/api/laporan/${id}`, {
         method: "PUT",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          status: newStatus,
-          tanggapan
-        })
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: newStatus, tanggapan }),
       });
 
       const result = await res.json();
@@ -96,6 +98,7 @@ export default function DetailLaporanPage() {
             <label className="block font-medium text-gray-600">Tanggal</label>
             <input disabled value={new Date(laporan.tanggal).toLocaleDateString()} className="w-full px-3 py-2 border rounded bg-gray-100" />
           </div>
+
           <div className="col-span-2">
             <label className="block font-medium text-gray-600">Deskripsi</label>
             <textarea disabled value={laporan.deskripsi} rows={3} className="w-full px-3 py-2 border rounded bg-gray-100" />
@@ -105,12 +108,46 @@ export default function DetailLaporanPage() {
             <div className="col-span-2">
               <label className="block font-medium text-gray-600">Gambar Lampiran</label>
               <a href={laporan.gambar} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={laporan.gambar}
-                  alt="Lampiran"
-                  className="w-40 mt-2 hover:opacity-90 cursor-pointer border"
-                />
+                <img src={laporan.gambar} alt="Lampiran" className="w-40 mt-2 hover:opacity-90 cursor-pointer border" />
               </a>
+            </div>
+          )}
+
+          {/* Field Tambahan */}
+          {laporan.mataKuliah && (
+            <div>
+              <label className="block font-medium text-gray-600">Mata Kuliah</label>
+              <input disabled value={laporan.mataKuliah} className="w-full px-3 py-2 border rounded bg-gray-100" />
+            </div>
+          )}
+          {laporan.hari && (
+            <div>
+              <label className="block font-medium text-gray-600">Hari</label>
+              <input disabled value={laporan.hari} className="w-full px-3 py-2 border rounded bg-gray-100" />
+            </div>
+          )}
+          {laporan.jam && (
+            <div>
+              <label className="block font-medium text-gray-600">Jam</label>
+              <input disabled value={laporan.jam} className="w-full px-3 py-2 border rounded bg-gray-100" />
+            </div>
+          )}
+          {laporan.lokasi && (
+            <div>
+              <label className="block font-medium text-gray-600">Lokasi</label>
+              <input disabled value={laporan.lokasi} className="w-full px-3 py-2 border rounded bg-gray-100" />
+            </div>
+          )}
+          {laporan.pihak && (
+            <div className="col-span-2">
+              <label className="block font-medium text-gray-600">Pihak Terkait</label>
+              <input disabled value={laporan.pihak} className="w-full px-3 py-2 border rounded bg-gray-100" />
+            </div>
+          )}
+          {laporan.keluhanSpesifik && (
+            <div className="col-span-2">
+              <label className="block font-medium text-gray-600">Keluhan Spesifik</label>
+              <textarea disabled value={laporan.keluhanSpesifik} className="w-full px-3 py-2 border rounded bg-gray-100" rows={2} />
             </div>
           )}
         </div>
