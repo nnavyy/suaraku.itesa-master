@@ -21,9 +21,11 @@ export default function AdminDashboard() {
       try {
         const res = await fetch('/api/laporan', { cache: "no-store" }); // Hindari cache untuk realtime
         const data = await res.json();
-        setLaporanList(data);
+        setLaporanList(Array.isArray(data) ? data : data.laporan || []);
+        
       } catch (error) {
         console.error("Gagal mengambil laporan:", error);
+        setLaporanList([]);
       } finally {
         setLoading(false);
       }

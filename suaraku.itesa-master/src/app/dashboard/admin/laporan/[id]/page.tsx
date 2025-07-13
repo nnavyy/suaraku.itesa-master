@@ -64,6 +64,7 @@ export default function DetailLaporanPage() {
       if (res.ok) {
         alert("✅ Tanggapan berhasil disimpan.");
         setStatus(newStatus);
+        router.push("/dashboard/admin");
       } else {
         alert("❌ Gagal menyimpan tanggapan.");
         console.error(result?.error);
@@ -96,7 +97,16 @@ export default function DetailLaporanPage() {
           </div>
           <div>
             <label className="block font-medium text-gray-600">Tanggal</label>
-            <input disabled value={new Date(laporan.tanggal).toLocaleDateString()} className="w-full px-3 py-2 border rounded bg-gray-100" />
+            <input
+  disabled
+  value={Intl.DateTimeFormat("id-ID", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(laporan.tanggal))}
+  className="w-full px-3 py-2 border rounded bg-gray-100"
+/>
+
           </div>
 
           <div className="col-span-2">

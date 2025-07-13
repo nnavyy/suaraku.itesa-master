@@ -6,7 +6,7 @@ export default function Header() {
         <h1 className="text-xl font-bold">Suaraku</h1>
         <nav className="space-x-4">
           <a href="/dashboard/mahasiswa" className="hover:underline">Dashboard</a>
-          <a href="/laporan/new" className="hover:underline">Buat Laporan</a>
+          <a href="/laporan/new" className="hover:underline">Laporan</a>
           <a href="/login" className="hover:underline">Logout</a>
         </nav>
       </div>

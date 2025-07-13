@@ -2,6 +2,7 @@
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { useState, useEffect } from "react";
+import Image from "next/image"; // ✅ Tambahkan ini
 
 interface Laporan {
   judul: string;
@@ -96,6 +97,7 @@ export default function DashboardMahasiswa() {
           lokasi,
           pihak,
           keluhanSpesifik,
+          //tanggapan,
         }),
       });
 
@@ -187,23 +189,19 @@ export default function DashboardMahasiswa() {
             {laporanList.map((lap, i) => (
               <div key={i} className="flex items-start gap-4">
                 <div
-                    className={`w-4 h-4 mt-1 rounded-full ${
-                       lap.status.toLowerCase() === "selesai"
-                    ? "bg-red-500"
-                    : "bg-green-500"
+                  className={`w-4 h-4 mt-1 rounded-full ${
+                    lap.status.toLowerCase() === "selesai" ? "bg-red-500" : "bg-green-500"
                   }`}
-                      />
-
+                />
                 <div>
-<p className="text-sm text-gray-700">
-  Laporan "{lap.judul}"{" "}
-  <span className="font-medium">
-    {lap.status.toLowerCase() === "selesai"
-      ? "telah diselesaikan"
-      : "masih dalam proses"}
-  </span>
-</p>
-
+                  <p className="text-sm text-gray-700">
+                    Laporan &quot;{lap.judul}&quot;{" "}
+                    <span className="font-medium">
+                      {lap.status.toLowerCase() === "selesai"
+                        ? "telah diselesaikan"
+                        : "masih dalam proses"}
+                    </span>
+                  </p>
                 </div>
               </div>
             ))}
@@ -236,7 +234,17 @@ export default function DashboardMahasiswa() {
                     <td className="px-4 py-3">{lapor.status}</td>
                     <td className="px-4 py-3">{lapor.tanggal}</td>
                     <td className="px-4 py-3">{lapor.deskripsi.slice(0, 50)}...</td>
-                    <td className="px-4 py-3">{lapor.gambar && <img src={lapor.gambar} className="w-16 h-16 object-cover rounded" />}</td>
+                    <td className="px-4 py-3">
+                      {lapor.gambar && (
+                        <Image
+                          src={lapor.gambar}
+                          alt="Lampiran Laporan"
+                          width={64}
+                          height={64}
+                          className="rounded object-cover"
+                        />
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>

@@ -19,6 +19,7 @@ export async function POST(req: Request) {
         lokasi: body.lokasi || '',
         pihak: body.pihak || '',
         keluhanSpesifik: body.keluhanSpesifik || '',
+        tanggapan: body.tanggapan || '',
       },
     })
 

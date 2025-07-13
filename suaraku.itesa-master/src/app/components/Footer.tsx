@@ -1,7 +1,4 @@
 "use client";
-import Image from "next/image";
-
-
 export default function Footer() {
   return (
     <footer className="bg-gray-100 py-8 text-center mt-10 border-t border-gray-300">
