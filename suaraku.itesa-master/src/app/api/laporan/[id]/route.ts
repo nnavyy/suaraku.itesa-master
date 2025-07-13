@@ -1,16 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 
-// GET /api/laporan/[id]
 export async function GET(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Record<string, string> }
 ) {
-  const { id } = params;
+  const id = context.params.id;
 
   try {
     const laporan = await prisma.laporan.findUnique({
-      where: { id: Number(id) },
+      where: { id: parseInt(id, 10) },
     });
 
     if (!laporan) {
@@ -18,23 +17,23 @@ export async function GET(
     }
 
     return NextResponse.json({ laporan });
-  } catch {
+  } catch (err) {
     return NextResponse.json({ error: "Terjadi kesalahan" }, { status: 500 });
   }
 }
 
-// PUT /api/laporan/[id]
 export async function PUT(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  context: { params: Record<string, string> }
 ) {
-  const { id } = params;
+  const id = context.params.id;
 
   try {
-    const { tanggapan, status } = await req.json();
+    const body = await req.json();
+    const { tanggapan, status } = body;
 
     const laporan = await prisma.laporan.update({
-      where: { id: Number(id) },
+      where: { id: parseInt(id, 10) },
       data: {
         tanggapan,
         status: status || "selesai",
@@ -42,7 +41,7 @@ export async function PUT(
     });
 
     return NextResponse.json({ laporan });
-  } catch {
+  } catch (err) {
     return NextResponse.json({ error: "Terjadi kesalahan saat update" }, { status: 500 });
   }
 }
