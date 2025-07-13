@@ -16,7 +16,7 @@ export async function GET(req: NextRequest, context: Params) {
     }
 
     return NextResponse.json({ laporan });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Terjadi kesalahan" }, { status: 500 });
   }
 }
@@ -36,7 +36,7 @@ export async function PUT(req: NextRequest, context: Params) {
     });
 
     return NextResponse.json({ laporan });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Terjadi kesalahan saat update" }, { status: 500 });
   }
 }
