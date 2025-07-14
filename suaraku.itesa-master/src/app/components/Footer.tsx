@@ -7,9 +7,9 @@ export default function Footer() {
        
         </div>
         <p className="text-sm text-gray-600">
-          © {new Date().getFullYear()} Dibuat oleh{" "}
+          © {new Date().getFullYear()} ini hanyalah versi beta testing dan Dibuat oleh{" "}
           <a href="https://instagram.com/rrqac_zsyons" target="_blank" className="text-blue-600 font-semibold hover:underline">
-            @rrqac_zsyons
+            Nanda Rpl 
           </a>
         </p>
       </div>

@@ -20,12 +20,12 @@ export function middleware(request: NextRequest) {
   const role = decoded.role
 
   if (url.pathname.startsWith('/dashboard/admin') && role !== 'admin') {
-    url.pathname = '/login'
+    url.pathname = '/not-found'
     return NextResponse.redirect(url)
   }
 
   if (url.pathname.startsWith('/dashboard/mahasiswa') && role !== 'mahasiswa') {
-    url.pathname = '/login'
+    url.pathname = '/not-found'
     return NextResponse.redirect(url)
   }
 
