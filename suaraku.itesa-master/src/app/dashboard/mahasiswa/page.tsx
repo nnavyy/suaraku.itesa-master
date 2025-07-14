@@ -107,7 +107,6 @@ export default function DashboardMahasiswa() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          nim: mahasiswa?.nim,
           judul,
           kategori,
           isi,
@@ -119,13 +118,14 @@ export default function DashboardMahasiswa() {
           lokasi,
           pihak,
           keluhanSpesifik,
-          tanggapan: "",
+          nim: mahasiswa?.nim,
         }),
       });
 
       const data = await res.json();
 
       if (!res.ok) {
+        console.error("Server error:", data);
         alert(data?.error || "Gagal mengirim laporan.");
         return;
       }
@@ -144,9 +144,7 @@ export default function DashboardMahasiswa() {
       <main className="max-w-6xl mx-auto px-6 py-8">
         <h2 className="text-3xl font-bold text-gray-800 mb-2 text-center">Dashboard Mahasiswa</h2>
         {mahasiswa && (
-          <p className="text-center text-gray-600 text-lg mb-6">
-            Selamat datang, <span className="font-semibold">{mahasiswa.nama}</span> (NIM: {mahasiswa.nim})
-          </p>
+          <p className="text-center text-gray-600 mb-8">Selamat datang, {mahasiswa.nama} (NIM: {mahasiswa.nim})</p>
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
@@ -162,9 +160,7 @@ export default function DashboardMahasiswa() {
               <button
                 key={key}
                 onClick={() => setKategori(key)}
-                className={`px-5 py-2 rounded-full border font-semibold transition text-sm sm:text-base w-40 ${
-                  kategori === key ? "bg-blue-600 text-white" : "bg-white border-gray-300 text-gray-700"
-                }`}
+                className={`px-5 py-2 rounded-full border font-semibold transition text-sm sm:text-base w-40 ${kategori === key ? "bg-blue-600 text-white" : "bg-white border-gray-300 text-gray-700"}`}
               >
                 {key.replace("_", " ").replace(/\b\w/g, c => c.toUpperCase())}
               </button>
@@ -214,16 +210,12 @@ export default function DashboardMahasiswa() {
           <div className="space-y-4">
             {laporanList.map((lap, i) => (
               <div key={i} className="flex items-start gap-4">
-                <div className={`w-4 h-4 mt-1 rounded-full ${
-                  lap.status.toLowerCase() === "selesai" ? "bg-red-500" : "bg-green-500"
-                }`} />
+                <div className={`w-4 h-4 mt-1 rounded-full ${lap.status.toLowerCase() === "selesai" ? "bg-red-500" : "bg-green-500"}`} />
                 <div>
                   <p className="text-sm text-gray-700">
                     Laporan &quot;{lap.judul}&quot;{" "}
                     <span className="font-medium">
-                      {lap.status.toLowerCase() === "selesai"
-                        ? "telah diselesaikan"
-                        : "masih dalam proses"}
+                      {lap.status.toLowerCase() === "selesai" ? "telah diselesaikan" : "masih dalam proses"}
                     </span>
                   </p>
                 </div>
@@ -232,9 +224,7 @@ export default function DashboardMahasiswa() {
           </div>
         </section>
 
-        <div>
-          <StatLaporanTotal total={laporanList.length} />
-        </div>
+        <StatLaporanTotal total={laporanList.length} />
 
         <div>
           <h3 className="text-xl font-semibold text-gray-800 mb-4">Riwayat Laporan</h3>
@@ -285,7 +275,7 @@ function StatBox({ title, value, color }: { title: string; value: number; color:
   const colors: Record<string, [string, string, string, string]> = {
     blue: ["#EEF5FF", "#B4D4FF", "#1D3557", "#457B9D"],
     yellow: ["#FFF3E2", "#FFD6A5", "#7F5539", "#C97B28"],
-    green: ["#E7F6E9", "#B7E4C7", "#2D6A4F", "#40916C"]
+    green: ["#E7F6E9", "#B7E4C7", "#2D6A4F", "#40916C"],
   };
   const [bg, border, titleColor, valueColor] = colors[color];
   return (
