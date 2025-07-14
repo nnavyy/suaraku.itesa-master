@@ -2,14 +2,13 @@
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import { useState, useEffect } from "react";
-import Image from "next/image"; 
+import Image from "next/image";
 import StatLaporanTotal from "@/components/StatLaporanTotal";
 
 interface Mahasiswa {
   nim: string;
   nama: string;
 }
-const [mahasiswa, setMahasiswa] = useState<Mahasiswa | null>(null);
 
 interface Laporan {
   judul: string;
@@ -21,6 +20,8 @@ interface Laporan {
 }
 
 export default function DashboardMahasiswa() {
+  const [mahasiswa, setMahasiswa] = useState<Mahasiswa | null>(null);
+  const [laporanList, setLaporanList] = useState<Laporan[]>([]);
   const [kategori, setKategori] = useState("ruangan");
   const [judul, setJudul] = useState("");
   const [isi, setIsi] = useState("");
@@ -33,12 +34,25 @@ export default function DashboardMahasiswa() {
   const [keluhanSpesifik, setKeluhanSpesifik] = useState("");
   const [gambar, setGambar] = useState<File | null>(null);
 
-  const [laporanList, setLaporanList] = useState<Laporan[]>([]);
+  useEffect(() => {
+    const fetchMahasiswa = async () => {
+      try {
+        const res = await fetch("/api/session");
+        const data = await res.json();
+        setMahasiswa(data);
+      } catch (err) {
+        console.error("Gagal ambil session:", err);
+      }
+    };
+
+    fetchMahasiswa();
+  }, []);
 
   useEffect(() => {
+    if (!mahasiswa) return;
     const fetchLaporan = async () => {
       try {
-        const res = await fetch("/api/laporan");
+        const res = await fetch(`/api/laporan?nim=${mahasiswa.nim}`);
         const data = await res.json();
         setLaporanList(data.laporan);
       } catch (error) {
@@ -47,7 +61,7 @@ export default function DashboardMahasiswa() {
     };
 
     fetchLaporan();
-  }, []);
+  }, [mahasiswa]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,6 +107,7 @@ export default function DashboardMahasiswa() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          nim: mahasiswa?.nim,
           judul,
           kategori,
           isi,
@@ -104,14 +119,13 @@ export default function DashboardMahasiswa() {
           lokasi,
           pihak,
           keluhanSpesifik,
-          //tanggapan,
+          tanggapan: "",
         }),
       });
 
       const data = await res.json();
 
       if (!res.ok) {
-        console.error("Server error:", data);
         alert(data?.error || "Gagal mengirim laporan.");
         return;
       }
@@ -128,7 +142,12 @@ export default function DashboardMahasiswa() {
     <div className="min-h-screen bg-white">
       <Header />
       <main className="max-w-6xl mx-auto px-6 py-8">
-        <h2 className="text-3xl font-bold text-gray-800 mb-8 text-center">Dashboard Mahasiswa</h2>
+        <h2 className="text-3xl font-bold text-gray-800 mb-2 text-center">Dashboard Mahasiswa</h2>
+        {mahasiswa && (
+          <p className="text-center text-gray-600 text-lg mb-6">
+            Selamat datang, <span className="font-semibold">{mahasiswa.nama}</span> (NIM: {mahasiswa.nim})
+          </p>
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
           <StatBox title="Total Laporan" value={laporanList.length} color="blue" />
@@ -195,11 +214,9 @@ export default function DashboardMahasiswa() {
           <div className="space-y-4">
             {laporanList.map((lap, i) => (
               <div key={i} className="flex items-start gap-4">
-                <div
-                  className={`w-4 h-4 mt-1 rounded-full ${
-                    lap.status.toLowerCase() === "selesai" ? "bg-red-500" : "bg-green-500"
-                  }`}
-                />
+                <div className={`w-4 h-4 mt-1 rounded-full ${
+                  lap.status.toLowerCase() === "selesai" ? "bg-red-500" : "bg-green-500"
+                }`} />
                 <div>
                   <p className="text-sm text-gray-700">
                     Laporan &quot;{lap.judul}&quot;{" "}
