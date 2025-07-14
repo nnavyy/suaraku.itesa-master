@@ -6,7 +6,7 @@ import "./global.css";
 const poppins = Poppins({
   variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400", "600"], // Tambah atau kurangi sesuai kebutuhan
+  weight: ["200", "400"], // Tambah atau kurangi sesuai kebutuhan
 });
 
 export const metadata: Metadata = {
