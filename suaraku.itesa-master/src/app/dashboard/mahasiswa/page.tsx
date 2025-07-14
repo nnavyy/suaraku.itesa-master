@@ -142,10 +142,14 @@ export default function DashboardMahasiswa() {
     <div className="min-h-screen bg-white">
       <Header />
       <main className="max-w-6xl mx-auto px-6 py-8">
-        <h2 className="text-3xl font-bold text-gray-800 mb-2 text-center">Dashboard Mahasiswa</h2>
-        {mahasiswa && (
-          <p className="text-center text-gray-600 mb-8">Selamat datang, {mahasiswa.nama} (NIM: {mahasiswa.nim})</p>
-        )}
+      <h2 className="text-3xl font-bold text-gray-800 mb-2 text-center">Dashboard Mahasiswa</h2>
+<p className="text-center text-gray-600 mb-8">
+  {mahasiswa ? (
+    <>Selamat datang, {mahasiswa.nama} (NIM: {mahasiswa.nim})</>
+  ) : (
+    <>Memuat data mahasiswa...</>
+  )}
+</p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
           <StatBox title="Total Laporan" value={laporanList.length} color="blue" />
