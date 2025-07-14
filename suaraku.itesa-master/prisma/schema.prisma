@@ -8,14 +8,18 @@ datasource db {
 }
 
 model Mahasiswa {
-  id        Int     @id @default(autoincrement())
-  nim       String  @unique
-  email     String  @unique
+  id        Int       @id @default(autoincrement())
+  nim       String    @unique
+  email     String    @unique
   password  String
   nama      String
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
+
+  laporan   Laporan[] // ← Tambahkan ini untuk inverse relation
+
   @@map("mahasiswa")
 }
+
 
 model AdminToken {
   id        Int     @id @default(autoincrement())
@@ -23,9 +27,9 @@ model AdminToken {
   createdAt DateTime @default(now())
   @@map("admintoken")
 }
-
 model Laporan {
-  id               Int      @id @default(autoincrement())
+  id               Int       @id @default(autoincrement())
+  nim              String
   judul            String
   kategori         String
   status           String
@@ -39,5 +43,8 @@ model Laporan {
   pihak            String?
   keluhanSpesifik  String?
   tanggapan        String?
+
+  mahasiswa        Mahasiswa @relation(fields: [nim], references: [nim]) // ← Relasi ke Mahasiswa
+
   @@map("laporan")
 }

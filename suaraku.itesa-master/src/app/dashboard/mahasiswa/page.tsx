@@ -5,6 +5,12 @@ import { useState, useEffect } from "react";
 import Image from "next/image"; 
 import StatLaporanTotal from "@/components/StatLaporanTotal";
 
+interface Mahasiswa {
+  nim: string;
+  nama: string;
+}
+const [mahasiswa, setMahasiswa] = useState<Mahasiswa | null>(null);
+
 interface Laporan {
   judul: string;
   kategori: string;

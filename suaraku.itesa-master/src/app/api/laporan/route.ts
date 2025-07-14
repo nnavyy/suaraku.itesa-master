@@ -5,8 +5,17 @@ export async function POST(req: Request) {
   try {
     const body = await req.json()
 
+    // Validasi wajib
+    if (!body.nim || !body.judul || !body.kategori || !body.tanggal || !body.isi) {
+      return NextResponse.json(
+        { success: false, error: "Field wajib tidak lengkap" },
+        { status: 400 }
+      )
+    }
+
     const laporan = await prisma.laporan.create({
       data: {
+        nim: body.nim, // ← nim wajib disimpan
         judul: body.judul,
         kategori: body.kategori,
         status: 'Diproses',
@@ -43,14 +52,26 @@ export async function POST(req: Request) {
   }
 }
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
+    const { searchParams } = new URL(req.url)
+    const nim = searchParams.get('nim')
+
+    if (!nim) {
+      return NextResponse.json({ error: "Parameter NIM dibutuhkan" }, { status: 400 })
+    }
+
     const laporan = await prisma.laporan.findMany({
+      where: { nim },
       orderBy: { tanggal: 'desc' },
     })
-  return NextResponse.json({ laporan })
+
+    return NextResponse.json({ laporan })
   } catch (error) {
     console.error("❌ Gagal mengambil data laporan:", error)
-    return NextResponse.json({ error: "Gagal mengambil data laporan" }, { status: 500 })
+    return NextResponse.json(
+      { error: "Gagal mengambil data laporan" },
+      { status: 500 }
+    )
   }
 }
